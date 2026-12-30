@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 · from Naren S J</title>
+<meta name="description" content="A small, warm New Year card for 2027. Wishing you health, wealth and a house full of laughter. From Naren S J.">
+<meta name="theme-color" content="#741B1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23741B1D'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-style='italic' text-anchor='middle' fill='%23E5C678'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 0C-16-6-22-20-20-30C-8-26 0-14 0 0Z"/>
+    <symbol id="sprig" viewBox="0 0 60 170">
+      <path d="M30 168C27 120 34 64 30 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <use href="#leaf" transform="translate(30 150)"/>
+        <use href="#leaf" transform="translate(30 136) scale(-1 1)"/>
+        <use href="#leaf" transform="translate(30 118)"/>
+        <use href="#leaf" transform="translate(31 102) scale(-1 1)"/>
+        <use href="#leaf" transform="translate(31 84)"/>
+        <use href="#leaf" transform="translate(31 68) scale(-1 1)"/>
+        <use href="#leaf" transform="translate(30 50) scale(.9)"/>
+        <use href="#leaf" transform="translate(30 36) scale(-.8 .8)"/>
+        <path d="M30 24C24 16 26 7 30 2C34 7 36 16 30 24Z"/>
+      </g>
+    </symbol>
+    <symbol id="sunny" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="40" cy="40" r="15" pathLength="1"/>
+        <path pathLength="1" d="M33 43c3 4.5 11 4.500 14 0"/>
+        <path pathLength="1" d="M40 12v7M40 61v7M12 40h7M61 40h7M20 20l5 5M55 55l5 5M60 20l-5 5M25 55l-5 5"/>
+      </g>
+      <circle cx="34.500" cy="36" r="1.700" fill="currentColor"/><circle cx="45.500" cy="36" r="1.700" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ ENVELOPE ============ -->
+<div class="intro" id="intro">
+  <p class="intro-eyebrow">A little something, addressed to you</p>
+  <button class="envelope" id="envelope" type="button" aria-label="Break the seal and open your New Year card">
+    <span class="env-back"></span>
+    <span class="env-card"><em>Happy New Year</em><b>2027</b><i>with love, Naren</i></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="seal" aria-hidden="true">
+      <span class="seal-half l"><i>27</i></span>
+      <span class="seal-half r"><i>27</i></span>
+    </span>
+  </button>
+  <p class="intro-hint">Tap the seal to open</p>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bar">
+    <span>&#8470; 2027</span>
+    <span class="hero-bar-mid">A New Year card</span>
+    <span>From Naren S J</span>
+  </div>
+
+  <div class="hero-core">
+    <p class="eyebrow rise"><span>Here's wishing you a very</span></p>
+    <h1>
+      <span class="hny rise"><span>Happy New Year</span></span>
+      <span class="year-row">
+        <svg class="sprig sprig-l" aria-hidden="true"><use href="#sprig"/></svg>
+        <span class="year" aria-label="2027">
+          <span class="d"><span>2</span></span>
+          <span class="d"><span>0</span></span>
+          <span class="d"><span>2</span></span>
+          <span class="d roll"><span class="roll-in"><span>6</span><span>7</span></span></span>
+        </span>
+        <svg class="sprig sprig-r" aria-hidden="true"><use href="#sprig"/></svg>
+      </span>
+    </h1>
+    <p class="hero-note rise"><span>May your body feel strong, your pockets feel heavy, and your home smell of something good cooking.</span></p>
+  </div>
+
+  <div class="hero-foot">
+    <a class="scroll-cue" href="#countdown"><span class="scroll-line"></span>Scroll, slowly</a>
+    <div class="badge" aria-hidden="true">
+      <svg class="badge-ring" viewBox="0 0 200 200">
+        <defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+        <text><textPath href="#ring" textLength="482">HEALTHY ✦ WEALTHY ✦ WARM ✦ HAPPY ✦ LOVED ✦</textPath></text>
+      </svg>
+      <svg class="badge-sun"><use href="#sunny"/></svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Good health <b>✦</b> Full plates <b>✦</b> Fat savings <b>✦</b> Long hugs <b>✦</b> Deep sleep <b>✦</b> Loud laughter <b>✦</b> Easy mornings <b>✦</b> </span>
+    <span>Good health <b>✦</b> Full plates <b>✦</b> Fat savings <b>✦</b> Long hugs <b>✦</b> Deep sleep <b>✦</b> Loud laughter <b>✦</b> Easy mornings <b>✦</b> </span>
+  </div>
+</div>
+
+<!-- ============ COUNTDOWN ============ -->
+<section class="count" id="countdown">
+  <p class="label reveal" id="count-label">Until the first sunrise of 2027</p>
+  <h2 class="reveal" id="count-title">Almost <em>there.</em></h2>
+  <div class="clock reveal" id="clock" role="timer" aria-live="off">
+    <div class="unit"><div class="flip" data-u="d"><span class="half top"></span><span class="half bottom"></span><span class="half flap-top"></span><span class="half flap-bottom"></span></div><small>Days</small></div>
+    <div class="unit"><div class="flip" data-u="h"><span class="half top"></span><span class="half bottom"></span><span class="half flap-top"></span><span class="half flap-bottom"></span></div><small>Hours</small></div>
+    <div class="unit"><div class="flip" data-u="m"><span class="half top"></span><span class="half bottom"></span><span class="half flap-top"></span><span class="half flap-bottom"></span></div><small>Minutes</small></div>
+    <div class="unit"><div class="flip" data-u="s"><span class="half top"></span><span class="half bottom"></span><span class="half flap-top"></span><span class="half flap-bottom"></span></div><small>Seconds</small></div>
+  </div>
+  <p class="count-note reveal" id="count-note">Enough time to forgive last year and put the kettle on.</p>
+</section>
+
+<!-- ============ FOUR WISHES ============ -->
+<section class="wishes" id="wishes">
+  <div class="section-head">
+    <p class="label reveal">Four wishes, dealt face up</p>
+    <h2 class="reveal">Everything I'm <em>hoping</em> lands in your lap.</h2>
+  </div>
+
+  <div class="deck">
+    <article class="card reveal">
+      <div class="card-in">
+        <span class="pip">I</span><span class="pip pip-b">I</span>
+        <svg class="art" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M18 38h36v8a18 18 0 0 1-36 0z"/><path pathLength="1" d="M54 41h5a6.500 6.500 0 0 1 0 13h-6"/><path pathLength="1" d="M14 69h44"/><path pathLength="1" d="M30 29c-4-5 4-8 0-14"/><path pathLength="1" d="M42 29c-4-5 4-8 0-14"/>
+        </g></svg>
+        <h3>Health</h3>
+        <p>A body that says yes to stairs, to second helpings, to dancing badly at weddings.</p>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="card-in">
+        <span class="pip">II</span><span class="pip pip-b">II</span>
+        <svg class="art" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse pathLength="1" cx="40" cy="42" rx="20" ry="7"/><path pathLength="1" d="M20 42v9c0 4 9 7 20 7s20-3 20-7v-9"/><path pathLength="1" d="M20 51v9c0 4 9 7 20 7s20-3 20-7v-9"/><path pathLength="1" d="M40 36V17"/><path pathLength="1" d="M40 25c0-6 5-9 11-9c0 6-5 9-11 9z"/><path pathLength="1" d="M40 30c0-5-4-8-9-8c0 5 4 8 9 8z"/>
+        </g></svg>
+        <h3>Wealth</h3>
+        <p>Money that arrives early, stays late, and never once makes you check the bill twice.</p>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="card-in">
+        <span class="pip">III</span><span class="pip pip-b">III</span>
+        <svg class="art" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M30 41h20v28H30z"/><path pathLength="1" d="M40 35c-7-6-1-12 0-19c4 6 7 13 0 19z"/><path pathLength="1" d="M40 41v-6"/><path pathLength="1" d="M21 69h38"/><path pathLength="1" d="M36 41v8"/>
+        </g></svg>
+        <h3>Warmth</h3>
+        <p>A lit kitchen, a blanket that knows you, and somebody asking if you've eaten.</p>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="card-in">
+        <span class="pip">IV</span><span class="pip pip-b">IV</span>
+        <svg class="art" aria-hidden="true"><use href="#sunny"/></svg>
+        <h3>Joy</h3>
+        <p>The silly kind. The kind that makes you snort, cry a little, and text it to three people.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TWELVE MONTHS ============ -->
+<section class="months" id="months">
+  <div class="section-head">
+    <p class="label reveal">One for every page of the calendar</p>
+    <h2 class="reveal">Twelve months, twelve <em>small</em> wishes.</h2>
+  </div>
+  <div class="leaves" id="leaves"></div>
+  <p class="swipe-hint" aria-hidden="true">swipe along &rarr;</p>
+</section>
+
+<!-- ============ TICKET PRINTER ============ -->
+<section class="printer" id="printer">
+  <div class="section-head">
+    <p class="label reveal">One for the road</p>
+    <h2 class="reveal">Press the button. Take a wish <em>home.</em></h2>
+  </div>
+
+  <div class="dispenser reveal">
+    <div class="machine">
+      <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+      <div class="plaque">Wishes<i>printed fresh since 2027</i></div>
+      <div class="push-bezel"><button class="push" id="push" type="button" aria-label="Print a wish"><span>Push</span></button></div>
+      <div class="slot"></div>
+    </div>
+    <div class="well" aria-live="polite">
+      <div class="ticket-wrap" id="ticket-wrap">
+        <div class="ticket">
+          <div class="ticket-top"><span>Admit one</span><span id="ticket-no">&#8470; 0001</span></div>
+          <p id="ticket-text">Your wish is warming up.</p>
+          <div class="ticket-bot"><span>Valid all of 2027</span><span>Non-refundable joy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<section class="letter" id="letter">
+  <div class="sheet reveal">
+    <div class="stamp" aria-hidden="true"><svg><use href="#sunny"/></svg><span>First class<br>joy</span></div>
+    <p class="salute">Dear you,</p>
+    <p>Another year has folded itself up neatly, and here we are holding a fresh one. I hope 2027 is gentle with you.</p>
+    <p>I hope you laugh until your stomach hurts at least once a month. I hope the work is kind, the sleep is deep, the bank balance is rude in the best way, and the people you love stay within arm's reach.</p>
+    <p>Go slowly. Eat well. Call your people. The rest tends to work itself out.</p>
+    <p class="closing">Happy New Year, truly.</p>
+    <p class="sign-off">With love,</p>
+    <p class="signature" id="signature">Naren S J</p>
+    <span class="letter-seal" aria-hidden="true"><i>27</i></span>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-big">Happy New Year <span>2027</span></p>
+  <div class="foot-row">
+    <span>Wished and put together by Naren S J</span>
+    <a href="#top">Back to the top &uarr;</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
