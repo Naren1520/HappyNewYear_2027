@@ -894,6 +894,41 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
 }
 
 /* =====================================================
+   TEDDY KISSES
+   ===================================================== */
+.teddy > *:not(defs) { cursor: pointer; }
+.kiss { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 4; }
+.kiss-lips {
+  position: absolute; left: 0; top: 0;
+  width: clamp(22px, 6vw, 32px); height: auto; overflow: visible;
+  transform: translate(-50%, -50%) rotate(var(--tilt)) scale(0);
+  animation: kissOn 2.200s cubic-bezier(.3, 1.500, .5, 1) forwards;
+}
+@keyframes kissOn {
+  0% { transform: translate(-50%, -50%) rotate(var(--tilt)) scale(0); opacity: 0; }
+  9% { transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1.350); opacity: 1; }
+  16% { transform: translate(-50%, -50%) rotate(var(--tilt)) scale(.92); }
+  22%, 70% { transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1); opacity: .95; }
+  100% { transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1.050); opacity: 0; }
+}
+.kiss-heart {
+  position: absolute; left: 0; top: 0; width: 18px; height: 18px; overflow: visible;
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+  animation: kissHeart 1.500s ease-out forwards;
+}
+@keyframes kissHeart {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s)) rotate(14deg); opacity: 0; }
+}
+.teddy.kissed { animation: tedShy .7s ease-in-out; }
+@keyframes tedShy { 0%, 100% { transform: none; } 25% { transform: rotate(-3deg) scale(1.030, .97); } 60% { transform: rotate(3deg) scale(.985, 1.020); } }
+.teddy.kissed .ted-eyes { animation: none; transform: scaleY(.14); }
+.teddy.kissed .ted-head ellipse[fill="#f48f93"] { opacity: 1; }
+.ted-head ellipse[fill="#f48f93"] { transition: opacity .3s; }
+.ted-eyes { transition: transform .12s; }
+
+/* =====================================================
    SCROLLBAR · a little ribbon with a heart on it
    ===================================================== */
 html::-webkit-scrollbar { width: 16px; }
@@ -922,4 +957,7 @@ html::-webkit-scrollbar-thumb:hover {
 /* Firefox has no drawable scrollbar parts, so it gets the same colours in a slim bar */
 @supports not selector(::-webkit-scrollbar) {
   html { scrollbar-width: thin; scrollbar-color: #741B1D #F6EEDF; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kiss-lips { transform: translate(-50%, -50%) rotate(var(--tilt)); }
 }
