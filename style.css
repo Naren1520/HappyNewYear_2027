@@ -401,14 +401,14 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
 .pip { position: absolute; top: 24px; left: 26px; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ox); }
 .pip-b { top: auto; left: auto; bottom: 24px; right: 26px; transform: rotate(180deg); }
 .art { width: clamp(64px, 7vw, 100px); height: clamp(64px, 7vw, 100px); color: var(--ox); margin-bottom: clamp(14px, 2vw, 26px); }
-.art [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-in-out calc(var(--d, 0s) + .5s); }
-.card.in .art [pathLength] { stroke-dashoffset: 0; }
+.art g > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.card.in .art g > * { animation: draw .7s ease-out calc(var(--d, 0s) + .1s) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
 .card h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.1; margin-bottom: 12px; font-variation-settings: 'opsz' 144; }
 .card p { font-size: .92em; color: var(--ink-soft); max-width: 24ch; line-height: 1.5; }
 .card:nth-child(2) .art, .card:nth-child(2) .pip { color: var(--forest); }
 .card:nth-child(3) .art, .card:nth-child(3) .pip { color: #A9651F; }
 .card:nth-child(4) .art, .card:nth-child(4) .pip { color: var(--ox); }
-.badge-sun [pathLength], .stamp [pathLength] { stroke-dasharray: none; }
 
 /* =====================================================
    GIFT BOX
@@ -563,6 +563,60 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
 @media (prefers-reduced-motion: reduce) {
   .rose-scene { height: auto; }
   .rose-stage { position: relative; --p: 1; --q: 1; }
+}
+
+/* =====================================================
+   THE TEDDY
+   ===================================================== */
+.ted-scene { position: relative; height: 320vh; background: #F7E4D8; }
+.ted-stage {
+  --p: 0; --q: 0;
+  --t: min(74vw, 50vh, 400px);
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+}
+.ted-pre, .ted-post { position: absolute; left: 0; right: 0; top: 9%; margin: 0; padding: 0 var(--pad); text-align: center; z-index: 3; }
+.ted-pre {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.5rem, 4.400vw, 3rem); line-height: 1.15; font-variation-settings: 'opsz' 144;
+  color: var(--ink-soft);
+  opacity: calc(1 - var(--p) * 5);
+  transform: translateY(calc(var(--p) * -60px));
+  text-wrap: balance;
+}
+.ted-post { top: 6%; opacity: calc((var(--p) - .72) * 7); transform: translateY(calc((1 - var(--p)) * -40px)); }
+.ted-post span { display: block; font-family: var(--script); font-size: clamp(2.300rem, 8vw, 4.800rem); line-height: 1.1; color: var(--ox); text-wrap: balance; }
+.ted-post small { display: block; margin-top: 10px; font-size: .68rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #A9651F; }
+
+.treats { position: absolute; inset: 9% 0 0; opacity: calc(var(--p) * 5); }
+.treat {
+  position: absolute; width: var(--z); height: var(--z); margin: calc(var(--z) / -2) 0 0 calc(var(--z) / -2);
+  overflow: visible;
+  transform: translateY(calc((var(--q) - 1) * var(--dy))) rotate(calc(var(--r) + (1 - var(--q)) * var(--dr)));
+  will-change: transform;
+}
+.treat.front { z-index: 2; }
+
+.ted-wrap {
+  position: absolute; left: 50%; bottom: 1%;
+  width: var(--t); z-index: 1;
+  transform: translate(-50%, calc((1 - var(--q)) * 82%)) scale(calc(.86 + var(--q) * .14));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.teddy { display: block; width: 100%; height: auto; overflow: visible; animation: tedBreathe 3.400s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes tedBreathe { 50% { transform: scale(1.012, .99); } }
+.ted-head { transform-origin: 120px 150px; transform: rotate(calc((var(--q) - .55) * 12deg)); }
+.ted-eyes { transform-origin: 120px 84px; animation: tedBlink 4.600s infinite; }
+@keyframes tedBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.ted-arm.l { transform-origin: 66px 152px; transform: rotate(calc(24deg - var(--q) * 50deg)); }
+.ted-arm.r { transform-origin: 174px 152px; transform: rotate(calc(-24deg + var(--q) * 50deg)); }
+.ted-heart { transform-origin: 120px 200px; transform: scale(clamp(0, calc((var(--q) - .3) * 1.700), 1)) rotate(calc((1 - var(--q)) * -30deg)); }
+.ted-heart text { font-family: var(--serif); font-weight: 600; font-size: 23px; letter-spacing: -.5px; fill: #FBE7A8; }
+@media (prefers-reduced-motion: reduce) {
+  .ted-scene { height: auto; }
+  .ted-stage { position: relative; --p: 1; --q: 1; }
 }
 
 /* =====================================================
@@ -836,4 +890,5 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }
+  .art g > * { stroke-dashoffset: 0; }
 }
