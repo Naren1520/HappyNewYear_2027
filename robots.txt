@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://happynewyear2027-narensj.netlify.app/sitemap.xml
