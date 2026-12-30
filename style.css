@@ -411,6 +411,67 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
 .badge-sun [pathLength], .stamp [pathLength] { stroke-dasharray: none; }
 
 /* =====================================================
+   GIFT BOX
+   ===================================================== */
+.gifts { padding: 0 var(--pad) clamp(80px, 12vw, 160px); text-align: center; }
+.tray {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.600vw, 14px);
+  width: min(100%, 540px); margin: 0 auto;
+  padding: clamp(12px, 2.400vw, 20px);
+  background: var(--ox) var(--grain);
+  border-radius: clamp(16px, 3vw, 26px);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, .35),
+    0 0 0 4px #D9B25A, 0 0 0 5px #F0DB9B, 0 0 0 8px #8A6424,
+    0 10px 0 6px #5E4313,
+    0 40px 34px -18px rgba(43, 27, 20, .6);
+}
+.gift {
+  position: relative;
+  aspect-ratio: 1; padding: 0; border: 0;
+  display: grid; place-items: center;
+  background: var(--ox-deep);
+  border-radius: clamp(10px, 2vw, 16px);
+  box-shadow: inset 0 5px 9px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 220, 200, .12);
+}
+.gift::before {                       /* pleated paper cup under each gift */
+  content: ''; position: absolute; inset: 14%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#E9D8BE 0 9deg, #D8C3A0 9deg 18deg);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, .45);
+}
+.gift svg {
+  position: relative; width: 54%; height: 54%;
+  filter: drop-shadow(0 3px 2px rgba(40, 10, 5, .4));
+  animation: bob 3.600s ease-in-out infinite;
+  transition: transform .35s var(--ease);
+}
+.gift:nth-child(2) svg { animation-delay: -.6s; } .gift:nth-child(3) svg { animation-delay: -1.200s; }
+.gift:nth-child(4) svg { animation-delay: -1.800s; } .gift:nth-child(5) svg { animation-delay: -2.400s; } .gift:nth-child(6) svg { animation-delay: -3s; }
+@keyframes bob { 50% { translate: 0 -5px; } }
+.gift:hover svg { transform: scale(1.1) rotate(-5deg); }
+.gift.pop svg { animation: pop .5s cubic-bezier(.3, 1.700, .5, 1); }
+@keyframes pop { 0% { transform: scale(.7) rotate(8deg); } 100% { transform: none; } }
+.gift.pop::before { animation: cup .5s var(--ease); }
+@keyframes cup { 30% { transform: scale(.9); } }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.300s ease-in-out infinite alternate; }
+@keyframes flick { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(.94, 1.060) skewX(-3deg); } 100% { transform: scale(1.040, .96) skewX(3deg); } }
+
+.gift-line {
+  max-width: 30ch; min-height: 3.2em;
+  margin: clamp(40px, 6vw, 60px) auto 0;
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.15rem, 2.400vw, 1.600rem); line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.gift-line b { font-weight: 400; color: var(--ox); }
+.gift-line.swap { animation: lineIn .6s var(--ease); }
+@keyframes lineIn { from { opacity: 0; transform: translateY(10px); } }
+.gift-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 81; }
+
+/* =====================================================
    TWELVE MONTHS
    ===================================================== */
 .months { background: var(--sand) var(--grain); padding: clamp(80px, 12vw, 160px) var(--pad); }
