@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="joy">
+  <g fill="none" stroke="#C9983F" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="40" cy="40" r="15"/><path d="M33 43c3 4.500 11 4.500 14 0"/><path d="M40 12v7M40 61v7M12 40h7M61 40h7M20 20l5 5M55 55l5 5M60 20l-5 5M25 55l-5 5"/>
+  </g>
+  <circle cx="34.500" cy="36" r="1.900" fill="#C9983F"/><circle cx="45.500" cy="36" r="1.900" fill="#C9983F"/>
+</svg>

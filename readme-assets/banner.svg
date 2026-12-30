@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Happy New Year 2027, with love from Naren S J">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="0.300">
+      <stop offset="0" stop-color="#8A5A17"/>
+      <stop offset=".2" stop-color="#D9B25A"/>
+      <stop offset=".38" stop-color="#F5E1A4"/>
+      <stop offset=".54" stop-color="#B78A34"/>
+      <stop offset=".72" stop-color="#EACB7C"/>
+      <stop offset="1" stop-color="#9A6B22"/>
+    </linearGradient>
+    <g id="leaf"><path d="M0 0C-16-6-22-20-20-30C-8-26 0-14 0 0Z" fill="#22392B"/></g>
+    <g id="rose">
+      <path d="M0 40C-2 80 3 120 0 170" fill="none" stroke="#22392B" stroke-width="3" stroke-linecap="round"/>
+      <use href="#leaf" transform="translate(0 110) scale(1.300)"/>
+      <use href="#leaf" transform="translate(1 138) scale(-1.300 1.300)"/>
+      <path d="M-30 4C-34-18-18-36 0-36S34-18 30 4C27 26 14 42 0 42S-27 26-30 4Z" fill="#741B1D"/>
+      <path d="M-30 4C-22 22-8 30 0 30S22 22 30 4C27 26 14 42 0 42S-27 26-30 4Z" fill="#581315"/>
+      <path d="M-18-14C-14-28 14-28 18-14C16-2 8 6 0 6S-16-2-18-14Z" fill="#8C2224"/>
+      <path d="M0-20c-7 0-11 4-11 9s4 9 10 9 9-4 9-8-3-6-6-6-5 2-5 4" fill="none" stroke="#E3A99F" stroke-width="2.200" stroke-linecap="round"/>
+      <path d="M-30 4C-20 12-10 16 0 16S20 12 30 4" fill="none" stroke="#E3A99F" stroke-width="1.600" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g id="bud">
+      <path d="M0 22C-1 50 2 90 0 150" fill="none" stroke="#22392B" stroke-width="2.600" stroke-linecap="round"/>
+      <use href="#leaf" transform="translate(0 80)"/>
+      <path d="M-13 0C-13-16-5-26 0-30C5-26 13-16 13 0C13 14 7 24 0 24S-13 14-13 0Z" fill="#8C2224"/>
+      <path d="M0-30C-3-16-3 6 0 24" fill="none" stroke="#E3A99F" stroke-width="1.500" opacity=".7"/>
+      <path d="M-13 6C-8 18-3 22 0 24C3 22 8 18 13 6C10 20 6 28 0 28S-10 20-13 6Z" fill="#22392B"/>
+    </g>
+    <path id="heart" d="M0 9C-14-2-12-14-5-14C-2-14 0-11 0-9C0-11 2-14 5-14C12-14 14-2 0 9Z"/>
+  </defs>
+
+  <rect width="1200" height="460" rx="18" fill="#F6EEDF"/>
+  <rect x="16" y="16" width="1168" height="428" rx="8" fill="none" stroke="#B88A3A" stroke-width="1.500"/>
+  <rect x="24" y="24" width="1152" height="412" rx="5" fill="none" stroke="#B88A3A" stroke-width=".7" opacity=".6"/>
+
+  <!-- left bouquet -->
+  <g transform="translate(150 190)">
+    <use href="#bud" transform="translate(-64 30) rotate(-24)"/>
+    <use href="#rose" transform="translate(-8 0) rotate(-9)"/>
+    <use href="#rose" transform="translate(62 44) rotate(13) scale(.82)"/>
+    <path transform="translate(10 42) scale(.6)" d="M-30 196C-6 184 30 184 56 196L44 214C24 206-4 206-22 214Z" fill="#B88A3A"/>
+  </g>
+  <!-- right bouquet -->
+  <g transform="translate(1050 190) scale(-1 1)">
+    <use href="#bud" transform="translate(-64 30) rotate(-24)"/>
+    <use href="#rose" transform="translate(-8 0) rotate(-9)"/>
+    <use href="#rose" transform="translate(62 44) rotate(13) scale(.82)"/>
+    <path transform="translate(10 42) scale(.6)" d="M-30 196C-6 184 30 184 56 196L44 214C24 206-4 206-22 214Z" fill="#B88A3A"/>
+  </g>
+
+  <text x="600" y="92" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="6" fill="#B88A3A">HERE'S WISHING YOU A VERY</text>
+  <text x="600" y="172" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="76" fill="#741B1D">Happy New Year</text>
+  <text x="600" y="338" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="188" letter-spacing="-4" fill="url(#foil)">2027</text>
+
+  <g transform="translate(600 382)">
+    <path d="M-170 0H-24M24 0H170" stroke="#B88A3A" stroke-width="1"/>
+    <use href="#heart" fill="#741B1D" transform="translate(0 3)"/>
+  </g>
+  <text x="600" y="420" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" fill="#644F42">with love, Naren S J</text>
+</svg>

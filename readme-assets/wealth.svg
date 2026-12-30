@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="wealth">
+  <g fill="none" stroke="#4E8A63" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="40" cy="42" rx="20" ry="7"/><path d="M20 42v9c0 4 9 7 20 7s20-3 20-7v-9"/><path d="M20 51v9c0 4 9 7 20 7s20-3 20-7v-9"/><path d="M40 36V17"/><path d="M40 25c0-6 5-9 11-9c0 6-5 9-11 9z"/><path d="M40 30c0-5-4-8-9-8c0 5 4 8 9 8z"/>
+  </g>
+</svg>
