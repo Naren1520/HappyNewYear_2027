@@ -431,30 +431,30 @@ h1 { font-family: var(--serif); font-weight: 400; display: flex; flex-direction:
   position: relative;
   aspect-ratio: 1; padding: 0; border: 0;
   display: grid; place-items: center;
-  background: var(--ox-deep);
+  background: radial-gradient(circle at 50% 42%, #7E1D20 0, #5E1416 55%, #3F0B0D 100%);
   border-radius: clamp(10px, 2vw, 16px);
-  box-shadow: inset 0 5px 9px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 220, 200, .12);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, .6), inset 0 -1px 0 rgba(255, 220, 200, .12);
 }
-.gift::before {                       /* pleated paper cup under each gift */
-  content: ''; position: absolute; inset: 14%;
+.gift::before {                       /* soft shadow where the gift rests on the velvet */
+  content: ''; position: absolute; left: 20%; right: 20%; bottom: 11%; height: 12%;
   border-radius: 50%;
-  background: repeating-conic-gradient(#E9D8BE 0 9deg, #D8C3A0 9deg 18deg);
-  box-shadow: 0 3px 5px rgba(0, 0, 0, .45);
+  background: rgba(10, 0, 0, .6);
+  filter: blur(7px);
 }
 .gift svg {
-  position: relative; width: 54%; height: 54%;
-  filter: drop-shadow(0 3px 2px rgba(40, 10, 5, .4));
+  position: relative; width: 72%; height: 72%;
   animation: bob 3.600s ease-in-out infinite;
   transition: transform .35s var(--ease);
 }
+.glint { transform-box: fill-box; transform-origin: center; animation: glint 2.400s ease-in-out infinite; }
+.glint.g2 { animation-delay: -.8s; } .glint.g3 { animation-delay: -1.600s; }
+@keyframes glint { 0%, 100% { opacity: .15; scale: .5; } 50% { opacity: 1; scale: 1.15; } }
 .gift:nth-child(2) svg { animation-delay: -.6s; } .gift:nth-child(3) svg { animation-delay: -1.200s; }
 .gift:nth-child(4) svg { animation-delay: -1.800s; } .gift:nth-child(5) svg { animation-delay: -2.400s; } .gift:nth-child(6) svg { animation-delay: -3s; }
 @keyframes bob { 50% { translate: 0 -5px; } }
 .gift:hover svg { transform: scale(1.1) rotate(-5deg); }
 .gift.pop svg { animation: pop .5s cubic-bezier(.3, 1.700, .5, 1); }
 @keyframes pop { 0% { transform: scale(.7) rotate(8deg); } 100% { transform: none; } }
-.gift.pop::before { animation: cup .5s var(--ease); }
-@keyframes cup { 30% { transform: scale(.9); } }
 .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.300s ease-in-out infinite alternate; }
 @keyframes flick { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(.94, 1.060) skewX(-3deg); } 100% { transform: scale(1.040, .96) skewX(3deg); } }
 
